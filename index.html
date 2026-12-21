@@ -1,1 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anıl Şimşek — Game UI/UX Designer</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Rajdhani & Barlow Condensed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#f4df84',
+            accentDark: '#e0c75a',
+            bgBase: '#232631',
+            bgDeep: '#181b24',
+            bgCard: '#1d202b',
+            inkDark: '#1a1d24',
+            inkLight: '#f4f7fa',
+            inkMuted: '#cbd5e1',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Rajdhani"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #232631;
+      color: #f4f7fa;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    /* Subtle scrollbar matching the dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #181b24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f4df84;
+      border-radius: 4px;
+    }
+
+    /* Modal transition */
+    #projectModal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #projectModal.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #projectModal.active-modal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Blueprint dot grid subtle texture */
+    .blueprint-bg {
+      background-image: radial-gradient(rgba(244, 223, 132, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent selection:text-inkDark">
+
+  <!-- TOP HEADER BAND (Full-width #f4df84 Yellow Slide Identity) -->
+  <header class="sticky top-0 z-40 w-full bg-accent text-inkDark border-b-4 border-bgDeep shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <!-- Left: Name -->
+      <div class="flex items-center justify-between">
+        <a href="#about" class="font-display font-extrabold text-2xl sm:text-3xl tracking-wide uppercase hover:opacity-80 transition">
+          ANIL ŞİMŞEK
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="sm:hidden p-2 rounded-md border border-inkDark/20 hover:bg-inkDark/10" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right: Role & Navigation -->
+      <div class="hidden sm:flex flex-col items-end gap-1">
+        <span class="font-display font-bold text-xs sm:text-sm tracking-widest uppercase opacity-90">
+          GAME UI/UX DESIGNER &nbsp;|&nbsp; FIGMA
+        </span>
+        <nav class="flex items-center gap-5 text-sm font-bold tracking-wider uppercase">
+          <a href="#about" class="hover:underline underline-offset-4">About</a>
+          <a href="#projects" class="hover:underline underline-offset-4">Projects</a>
+          <a href="#skills" class="hover:underline underline-offset-4">Skills</a>
+          <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+          <a href="assets/AnilSimsek_Portfolio.pdf" target="_blank" rel="noopener noreferrer"
+             class="ml-1 px-3 py-1 bg-inkDark text-accent rounded-md text-xs font-bold tracking-widest hover:bg-bgBase transition shadow">
+            DOWNLOAD PDF
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobileNav" class="hidden sm:hidden bg-accentDark border-t border-inkDark/15 px-4 py-3 flex flex-col gap-2 text-sm font-bold uppercase tracking-wider">
+      <a href="#about" class="py-1.5 hover:pl-2 transition-all">About</a>
+      <a href="#projects" class="py-1.5 hover:pl-2 transition-all">Projects</a>
+      <a href="#skills" class="py-1.5 hover:pl-2 transition-all">Skills</a>
+      <a href="#contact" class="py-1.5 hover:pl-2 transition-all">Contact</a>
+      <a href="assets/AnilSimsek_Portfolio.pdf" target="_blank" rel="noopener noreferrer"
+         class="mt-1 text-center px-3 py-2 bg-inkDark text-accent rounded-md text-xs tracking-widest">
+        DOWNLOAD PDF
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- HERO / ABOUT SECTION -->
+    <section id="about" class="blueprint-bg border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Intro Text -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-bgDeep border border-accent/40 text-accent text-xs font-bold uppercase tracking-widest">
+              <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+              Eskişehir Technical University • Game Development &amp; Programming (2nd Year)
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight leading-none text-inkLight">
+              Crafting Clear, Atmospheric <span class="text-accent">Game UI &amp; HUD Systems</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-inkMuted leading-relaxed max-w-2xl font-medium">
+              Hi, I'm Anıl. I design high-contrast HUDs, diegetic terminals, and cinematic menu flows built for split-second readability—combining strong visual hierarchy, 64px safe-zone discipline, and modular Figma component states.
+            </p>
+
+            <!-- Social / Action Links -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="mailto:anilsimsek@ogr.eskisehir.edu.tr"
+                 class="px-5 py-2.5 rounded-lg bg-accent text-inkDark font-bold uppercase tracking-wider text-sm hover:bg-accentDark transition shadow-md">
+                Email Me
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2.5 rounded-lg bg-bgDeep border border-white/15 text-inkLight font-bold uppercase tracking-wider text-sm hover:border-accent hover:text-accent transition">
+                GitHub
+              </a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2.5 rounded-lg bg-bgDeep border border-white/15 text-inkLight font-bold uppercase tracking-wider text-sm hover:border-accent hover:text-accent transition">
+                LinkedIn
+              </a>
+              <a href="https://itch.io/" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2.5 rounded-lg bg-bgDeep border border-white/15 text-inkLight font-bold uppercase tracking-wider text-sm hover:border-accent hover:text-accent transition">
+                itch.io
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact Profile Card -->
+          <div class="lg:col-span-4">
+            <div class="bg-bgCard border border-white/10 rounded-xl p-6 shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1.5 bg-accent"></div>
+              <p class="font-display font-bold text-accent uppercase tracking-widest text-sm mb-4">Quick Profile</p>
+              <dl class="space-y-3 text-sm sm:text-base">
+                <div class="flex justify-between border-b border-white/10 pb-2">
+                  <dt class="text-inkMuted uppercase font-semibold">Focus</dt>
+                  <dd class="font-bold text-inkLight text-right">HUD, Menus &amp; UX Flow</dd>
+                </div>
+                <div class="flex justify-between border-b border-white/10 pb-2">
+                  <dt class="text-inkMuted uppercase font-semibold">Primary Tool</dt>
+                  <dd class="font-bold text-inkLight">Figma</dd>
+                </div>
+                <div class="flex justify-between border-b border-white/10 pb-2">
+                  <dt class="text-inkMuted uppercase font-semibold">Location</dt>
+                  <dd class="font-bold text-inkLight">Eskişehir, TR</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-inkMuted uppercase font-semibold">Projects</dt>
+                  <dd class="font-bold text-accent">5 Case Studies</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE (5 Case Studies) -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-accent/30 pb-4">
+        <div>
+          <p class="font-display font-bold text-accent uppercase tracking-widest text-sm">Selected Works</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-wide text-inkLight">
+            Portfolio Case Studies
+          </h2>
+        </div>
+        <p class="text-inkMuted text-sm sm:text-base font-medium">
+          Click any project card to open the full slide-style breakdown.
+        </p>
+      </div>
+
+      <!-- 5-Project Responsive Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected via JS for clean single-source data -->
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="bg-bgDeep border-y border-white/10 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="mb-10 border-b border-accent/30 pb-4">
+          <p class="font-display font-bold text-accent uppercase tracking-widest text-sm">Capabilities</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-wide text-inkLight">
+            Tools &amp; Technical Skills
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- UI/UX & Design -->
+          <div class="bg-bgBase border border-white/10 rounded-xl p-6 hover:border-accent/60 transition">
+            <div class="w-10 h-1 bg-accent mb-4"></div>
+            <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-accent mb-4">UI/UX &amp; Design</h3>
+            <ul class="space-y-2.5 text-inkLight font-medium text-base">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Figma (Auto Layout &amp; Prototyping)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Component Variants &amp; State Matrix</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Safe-Zone &amp; HUD Readability Systems</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Canva</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Aseprite</li>
+            </ul>
+          </div>
+
+          <!-- Game Engines & 3D -->
+          <div class="bg-bgBase border border-white/10 rounded-xl p-6 hover:border-accent/60 transition">
+            <div class="w-10 h-1 bg-accent mb-4"></div>
+            <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-accent mb-4">Game Engines &amp; 3D</h3>
+            <ul class="space-y-2.5 text-inkLight font-medium text-base">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Unity 6 LTS (Canvas &amp; UI Workflows)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Blender (3D Scene &amp; Asset Support)</li>
+            </ul>
+          </div>
+
+          <!-- Code & Workflow -->
+          <div class="bg-bgBase border border-white/10 rounded-xl p-6 hover:border-accent/60 transition">
+            <div class="w-10 h-1 bg-accent mb-4"></div>
+            <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-accent mb-4">Code &amp; Workflow</h3>
+            <ul class="space-y-2.5 text-inkLight font-medium text-base">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>C#</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Visual Studio</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>JetBrains Rider</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>GitHub &amp; GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact" class="bg-bgDeep border-t-4 border-accent py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-extrabold text-xl uppercase tracking-wider text-accent">ANIL ŞİMŞEK</p>
+        <p class="text-sm text-inkMuted font-medium">Eskişehir Technical University • Game Development &amp; Programming</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-wider text-inkLight">
+        <a href="mailto:anilsimsek@ogr.eskisehir.edu.tr" class="hover:text-accent transition">Email</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">LinkedIn</a>
+        <a href="https://itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">itch.io</a>
+      </div>
+      <p class="text-xs text-inkMuted uppercase tracking-widest">
+        &copy; 2026 Anıl Şimşek. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- SLIDE-STYLE PROJECT MODAL (Matches exact #f4df84 yellow banner + #232631 slide layout) -->
+  <div id="projectModal" class="hidden-modal fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-6xl max-h-[92vh] bg-bgBase border-2 border-accent/40 rounded-xl shadow-2xl flex flex-col overflow-hidden">
+      
+      <!-- Modal Yellow Header Band -->
+      <div class="bg-accent text-inkDark px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide leading-tight">
+            Project Title
+          </h3>
+          <p id="modalSubtitle" class="font-display font-bold text-xs sm:text-sm uppercase tracking-widest opacity-85">
+            Project Subtitle
+          </p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:block text-right text-xs font-bold uppercase tracking-wider leading-tight">
+            <div id="modalRoleMeta">UI/UX DESIGNER | FIGMA</div>
+            <div id="modalStatusMeta" class="opacity-80">INDIVIDUAL • CONCEPT</div>
+          </div>
+          <button id="closeModalBtn" aria-label="Close modal"
+                  class="w-9 h-9 rounded-lg bg-inkDark text-accent flex items-center justify-center font-bold text-xl hover:opacity-85 transition cursor-pointer">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Slide Content Body -->
+      <div class="overflow-y-auto p-5 sm:p-8 flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column: Visual Showcase Placeholder -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="w-full aspect-video bg-bgDeep border-2 border-dashed border-accent/50 rounded-lg flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+              <img id="modalImage" src="" alt="Project preview"
+                   class="w-full h-full object-cover rounded hidden"
+                   onerror="this.classList.add('hidden'); document.getElementById('modalImgPlaceholder').classList.remove('hidden');" />
+              <div id="modalImgPlaceholder" class="space-y-2">
+                <p class="font-display font-bold text-accent uppercase tracking-widest text-sm">Visual Showcase</p>
+                <p id="modalImgHint" class="text-xs sm:text-sm text-inkMuted font-medium"></p>
+              </div>
+            </div>
+
+            <!-- Component States / Quick Tags -->
+            <div id="modalStatesWrap" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Right Column: Structured Slide Text -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <h4 class="font-display font-bold text-accent uppercase tracking-widest text-sm border-b border-accent/30 pb-1 mb-2">
+                THE GOAL
+              </h4>
+              <p id="modalGoal" class="text-inkLight text-base sm:text-lg font-medium leading-relaxed"></p>
+            </div>
+
+            <div>
+              <h4 class="font-display font-bold text-accent uppercase tracking-widest text-sm border-b border-accent/30 pb-1 mb-2">
+                LAYOUT
+              </h4>
+              <p id="modalLayout" class="text-inkMuted text-sm sm:text-base leading-relaxed"></p>
+            </div>
+
+            <div>
+              <h4 class="font-display font-bold text-accent uppercase tracking-widest text-sm border-b border-accent/30 pb-1 mb-2">
+                COLOR &amp; STYLE
+              </h4>
+              <ul id="modalColors" class="space-y-1.5 text-inkMuted text-sm sm:text-base leading-relaxed"></ul>
+            </div>
+
+            <div>
+              <h4 class="font-display font-bold text-accent uppercase tracking-widest text-sm border-b border-accent/30 pb-1 mb-2">
+                UX HIGHLIGHTS
+              </h4>
+              <ul id="modalHighlights" class="space-y-1.5 text-inkMuted text-sm sm:text-base leading-relaxed"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Bottom AI / Asset Disclosure Bar -->
+      <div class="bg-bgDeep border-t border-white/10 px-5 sm:px-8 py-3 text-xs sm:text-sm text-inkMuted shrink-0">
+        <span class="font-bold text-accent uppercase tracking-wider mr-1">Asset &amp; AI Disclosure:</span>
+        <span id="modalDisclosure"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA & INTERACTIVITY -->
+  <script>
+    const projects = [
+      {
+        id: 'racing-hud',
+        number: '01',
+        title: 'Simcade Night Racing HUD',
+        subtitle: 'High-Speed Readability & Dynamic Telemetry System',
+        role: 'UI/UX Designer | Figma',
+        status: 'Individual • Concept (2026)',
+        imagePath: 'images/racing.jpg',
+        imageHint: 'Drop your exported 1920x1080 image at images/racing.jpg',
+        tag: 'HUD System',
+        goal: 'A clean, distraction-free HUD for wet night racing. Designed for split-second readability without taking eyes off the road.',
+        layout: 'Everything sits inside a 64 px safe zone. Primary driving info (Speed, RPM, Gear) stays bottom-right; the minimalist road minimap anchors bottom-left; secondary stats (Position, Lap, Delta) tuck into the top corners on dark glass panels (60% opacity + blur).',
+        colors: [
+          'Ice White (#F4F7FA): Prevents eye strain and halation in dark, rainy scenes.',
+          'Electric Blue (#38BDF8): Active RPM range, focus, and player route tracking.',
+          'Signal Red (#FF3B30): Reserved strictly for redline and critical alerts.',
+          'Font: Rajdhani (Tabular Figures) so fast-changing speed numbers stay locked in place.'
+        ],
+        highlights: [
+          'Modular Figma component set showcasing instant vehicle feedback.',
+          'Minimalist vector road minimap stripped of distracting environment clutter.'
+        ],
+        states: ['01 Default RPM', '02 Redline / Shift', '03 Low RPM'],
+        disclosure: 'Background wet-night racing scene and minimap texture generated/refined with AI assistance; all HUD components, typography, and state matrices designed in Figma.'
+      },
+      {
+        id: 'cargo-panel',
+        number: '02',
+        title: 'Cargo Delivery Game — Control Panel UI',
+        subtitle: 'Retro-Minimalist OS & Diegetic Job Dispatch',
+        role: 'UI/UX Designer | Figma',
+        status: 'Individual • UI Design (2026)',
+        imagePath: 'images/cargo-panel.jpg',
+        imageHint: 'Drop your exported image at images/cargo-panel.jpg',
+        tag: 'Diegetic OS',
+        goal: 'A crisp, high-contrast monochrome terminal interface designed for quick in-game navigation—combining job dispatch, NPC messaging, settings, and an ambient media player in one unified screen.',
+        layout: 'Main Hub stacks three primary actions (Jobs, Messages, Settings) paired with a compact bottom-right media widget (Now Playing / Equalizer). The Messages screen splits into two columns: incoming job previews (distance & payout) on the left and NPC/player dialogue on the right.',
+        colors: [
+          'Pure Black (#000000) & Off-White (#E5E5E5): Maximum legibility with a sharp, utilitarian retro-OS aesthetic.',
+          'Zero Clutter: Bold geometric borders, blocky icons, and condensed uppercase typography keep focus purely on hierarchy.'
+        ],
+        highlights: [
+          'Consistent top-right window controls (Back ← and Close ×) anchor every sub-screen.',
+          'Trip distance and payout appear directly inside the message list for fast decision-making.'
+        ],
+        states: ['Main Control Hub', 'Job Dispatch List', 'Media Widget'],
+        disclosure: 'All terminal layouts, icons, borders, and typography created individually in Figma.'
+      },
+      {
+        id: 'destruction-rework',
+        number: '03',
+        title: 'Destruction AllStars — UI/UX Rework',
+        subtitle: 'Noir-Art-Deco, Deadlock-Inspired Redesign',
+        role: 'UI/UX Designer | Figma',
+        status: 'Individual • Rework Concept (2026)',
+        imagePath: 'images/destruction-allstars.jpg',
+        imageHint: 'Drop your exported image at images/destruction-allstars.jpg',
+        tag: 'Menu Rework',
+        goal: 'Reimagining Destruction AllStars’ high-energy neon UI into a moody, atmospheric, and readable menu system inspired by Valve’s Deadlock—prioritizing visual hierarchy, character focus, and quick navigation.',
+        layout: 'Main Screen places an asymmetric vertical stack (Play, Store, Watch, Heroes) bottom-left with a live match indicator, keeping the center wide open. Heroes Menu uses a three-zone split: 3×5 hero grid (left), full-body showcase (center), and lore + ability badges (right).',
+        colors: [
+          'Deep Noir Backgrounds: Keeps moody environments in focus so foreground UI pops without neon clutter.',
+          'Warm Gold / Parchment (#F0E6C8): Bold menu labels and hero titles for a stylized, vintage-occult tone.',
+          'Muted Crimson & Slate Accents: Highlights active ability badges and profile/currency states.'
+        ],
+        highlights: [
+          'Controller & keyboard friendly with clear Q / E tabbing and consistent top-right profile placement.',
+          'Stripped away excessive background noise so players immediately lock onto hero lore and abilities.'
+        ],
+        states: ['Main Menu Stack', '3×5 Hero Grid', 'Ability Badges'],
+        disclosure: 'Character render and atmospheric background used for concept presentation; all reworked menu architecture, typography, and icons designed in Figma.'
+      },
+      {
+        id: 'first-light-rework',
+        number: '04',
+        title: '007 First Light — UI/UX Rework',
+        subtitle: 'Cinematic Menu Flow & Minimalist Pause System',
+        role: 'UI/UX Designer | Figma',
+        status: 'Individual • Rework Concept (2026)',
+        imagePath: 'images/first-light.jpg',
+        imageHint: 'Drop your exported image at images/first-light.jpg',
+        tag: 'Menu Rework',
+        goal: 'Redesigning core menu interactions to deliver a sleek, espionage-inspired visual language—balancing dramatic atmosphere with effortless controller navigation.',
+        layout: 'Select Difficulty uses an angled three-card carousel (Novice, Intended, Purist) with circular gunbarrel-inspired framing; the active middle card scales up with an amber glow. Pause Menu keeps a clean left-aligned vertical stack so the right side stays open for the cinematic scene.',
+        colors: [
+          'Deep Charcoal & Ambient Amber: Dark backdrops paired with warm golden edge-glows highlight active selections cleanly.',
+          'Minimalist Typography: Thin, wide-tracked uppercase sans-serif headers reinforce the refined spy-thriller tone.'
+        ],
+        highlights: [
+          'Console-first clarity with consistent bottom-left PlayStation prompts (× SELECT, ○ BACK).',
+          'Scale, lighting contrast, and gunbarrel geometry guide the player’s eye naturally to the active option.'
+        ],
+        states: ['Difficulty Carousel', 'Pause Menu Stack', 'Console Prompts'],
+        disclosure: 'Cinematic backdrop artwork used for mockup purposes; reworked carousel geometry, pause flow, and button prompt system designed in Figma.'
+      },
+      {
+        id: 'fps-hud',
+        number: '05',
+        title: 'FPS Tactical HUD',
+        subtitle: 'High-Stakes Combat & Operational Awareness',
+        role: 'UI/UX Designer | Figma',
+        status: 'Individual • Concept (2026)',
+        imagePath: 'images/fps-hud.jpg',
+        imageHint: 'Drop your exported image at images/fps-hud.jpg',
+        tag: 'HUD System',
+        goal: 'A modular, high-contrast tactical FPS HUD designed for competitive military shooters. Engineered for split-second status awareness during intense combat operations.',
+        layout: 'Built within a 64 px safe zone. Survival data (Health & Tactical Minimap) anchors the bottom-left; combat stats (Ammo, Fire Mode, Sidearm, Grenade) occupy the bottom-right. Top-center holds a minimalist compass strip and objective tracker.',
+        colors: [
+          'Ice White (#F4F7FA): Primary readout for ammo, compass, and status.',
+          'Tactical Amber (#F59E0B): Highlights active fire modes, objectives, and key callouts.',
+          'Critical Red (#EF4444): Low health and emergency reload warnings.',
+          'Typography: Rajdhani / Barlow Condensed for compact, high-legibility combat digits.'
+        ],
+        highlights: [
+          'Peripheral readability places critical metrics in standardized corners to prevent tunnel vision.',
+          'Subtle dark scrim/shadow support ensures crisp contrast even against bright daytime snow backgrounds.'
+        ],
+        states: ['01 Default Combat', '02 Low Ammo / R', '03 Critical HP'],
+        disclosure: 'Daytime mountain FPS background and terrain minimap base refined with AI assistance; all HUD modules, icons, compass, and state variants designed in Figma.'
+      }
+    ];
+
+    // Render Project Cards
+    const grid = document.getElementById('projectsGrid');
+    projects.forEach((p, idx) => {
+      const card = document.createElement('article');
+      card.className = 'group bg-bgCard border border-white/10 rounded-xl overflow-hidden flex flex-col cursor-pointer hover:border-accent transition-all duration-300 shadow-lg hover:-translate-y-1';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+
+      card.innerHTML = `
+        <div class="h-1.5 bg-accent w-full"></div>
+        <div class="aspect-video bg-bgDeep relative overflow-hidden border-b border-white/10 flex items-center justify-center">
+          <img src="${p.imagePath}" alt="${p.title}"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+               onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center blueprint-bg">
+            <span class="font-display font-extrabold text-5xl text-accent/20 select-none">${p.number}</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-accent mt-1">${p.tag}</span>
+            <span class="text-[11px] text-inkMuted mt-1">${p.imagePath}</span>
+          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-accent text-inkDark font-display font-extrabold text-xs uppercase tracking-widest shadow">
+            ${p.number} • ${p.tag}
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-inkLight group-hover:text-accent transition">
+              ${p.title}
+            </h3>
+            <p class="text-sm text-inkMuted font-medium mt-1">${p.subtitle}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-bold uppercase tracking-widest">
+            <span class="text-inkMuted">${p.status}</span>
+            <span class="text-accent group-hover:translate-x-1 transition-transform">View Slide &rarr;</span>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openModal(idx));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(idx);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('projectModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    function openModal(index) {
+      const p = projects[index];
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalSubtitle').textContent = p.subtitle;
+      document.getElementById('modalRoleMeta').textContent = p.role;
+      document.getElementById('modalStatusMeta').textContent = p.status;
+      document.getElementById('modalGoal').textContent = p.goal;
+      document.getElementById('modalLayout').textContent = p.layout;
+      document.getElementById('modalDisclosure').textContent = p.disclosure;
+      document.getElementById('modalImgHint').textContent = p.imageHint;
+
+      const img = document.getElementById('modalImage');
+      const placeholder = document.getElementById('modalImgPlaceholder');
+      img.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+      img.src = p.imagePath;
+      img.onload = () => {
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+
+      const colorsList = document.getElementById('modalColors');
+      colorsList.innerHTML = p.colors.map(c => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"></span><span>${c}</span></li>`).join('');
+
+      const highlightsList = document.getElementById('modalHighlights');
+      highlightsList.innerHTML = p.highlights.map(h => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"></span><span>${h}</span></li>`).join('');
+
+      const statesWrap = document.getElementById('modalStatesWrap');
+      statesWrap.innerHTML = p.states.map(s => `
+        <div class="bg-bgDeep border border-white/10 rounded-lg px-2 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-inkLight">
+          ${s}
+        </div>
+      `).join('');
+
+      modal.classList.remove('hidden-modal');
+      modal.classList.add('active-modal');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active-modal');
+      modal.classList.add('hidden-modal');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active-modal')) closeModal();
+    });
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
